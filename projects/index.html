@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Future Skills Academy — Каталог проектів</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F2044;
+      --navy-mid: #1A3A6B;
+      --teal: #00C9A7;
+      --teal-light: #E0F7F4;
+      --biz: #FF6B35;
+      --biz-light: #FFF0EB;
+      --biz-mid: #FF8C5A;
+      --tech: #2196F3;
+      --tech-light: #E3F2FD;
+      --tech-mid: #42A5F5;
+      --cre: #9B27AF;
+      --cre-light: #F3E5F5;
+      --cre-mid: #AB47BC;
+      --sci: #2ECC71;
+      --sci-light: #E8F8F0;
+      --sci-mid: #4CD787;
+      --gray-bg: #F7F9FC;
+      --gray-light: #EEF2F7;
+      --text: #1A1A2E;
+      --text-mid: #4A5568;
+      --text-light: #718096;
+      --white: #FFFFFF;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(15,32,68,0.10);
+      --shadow-sm: 0 2px 10px rgba(15,32,68,0.07);
+      --track-color: var(--biz);
+      --track-light: var(--biz-light);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 32px; }
+
+    /* ─── HEADER ─── */
+    .header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1a4a8a 100%);
+      color: var(--white);
+      padding: 60px 32px 70px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(0,201,167,0.15) 0%, transparent 60%);
+    }
+    .header-badge {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 40px;
+      margin-bottom: 22px;
+    }
+    .header h1 {
+      font-size: clamp(30px, 5vw, 54px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .header h1 span { color: var(--teal); }
+    .header-sub {
+      font-size: clamp(15px, 2vw, 18px);
+      color: rgba(255,255,255,0.75);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      position: relative;
+    }
+    .header-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .hstat {
+      text-align: center;
+    }
+    .hstat-num {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--teal);
+      line-height: 1;
+    }
+    .hstat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── TRACK TABS ─── */
+    .tabs-section {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+    .tabs-wrap {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .tabs-wrap::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 18px 28px;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.55);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.02em;
+    }
+    .tab-btn:hover { color: rgba(255,255,255,0.85); }
+    .tab-btn.active { color: var(--white); }
+    .tab-btn.active[data-track="biz"] { border-color: var(--biz); }
+    .tab-btn.active[data-track="tech"] { border-color: var(--tech); }
+    .tab-btn.active[data-track="cre"] { border-color: var(--cre); }
+    .tab-btn.active[data-track="sci"] { border-color: var(--sci); }
+    .tab-icon { font-size: 18px; }
+
+    /* ─── TRACK CONTENT ─── */
+    .track-content { display: none; padding: 56px 0; }
+    .track-content.active { display: block; }
+
+    .track-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .track-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .track-label.biz { background: var(--biz-light); color: var(--biz); }
+    .track-label.tech { background: var(--tech-light); color: var(--tech); }
+    .track-label.cre { background: var(--cre-light); color: var(--cre); }
+    .track-label.sci { background: var(--sci-light); color: var(--sci); }
+
+    .track-header h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .track-header p {
+      font-size: 16px;
+      color: var(--text-mid);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ─── MODULE ACCORDION ─── */
+    .modules { display: flex; flex-direction: column; gap: 16px; }
+
+    .module-card {
+      border-radius: var(--radius);
+      border: 2px solid var(--gray-light);
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .module-card.open { box-shadow: var(--shadow); }
+    .module-card.open.biz { border-color: var(--biz); }
+    .module-card.open.tech { border-color: var(--tech); }
+    .module-card.open.cre { border-color: var(--cre); }
+    .module-card.open.sci { border-color: var(--sci); }
+
+    .module-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 28px;
+      cursor: pointer;
+      background: var(--white);
+      transition: background 0.15s;
+      user-select: none;
+    }
+    .module-header:hover { background: var(--gray-bg); }
+    .module-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .biz .module-num { background: var(--biz-light); color: var(--biz); }
+    .tech .module-num { background: var(--tech-light); color: var(--tech); }
+    .cre .module-num { background: var(--cre-light); color: var(--cre); }
+    .sci .module-num { background: var(--sci-light); color: var(--sci); }
+
+    .module-title-wrap { flex: 1; }
+    .module-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .module-meta {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+    .module-toggle {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--gray-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s, background 0.15s;
+      font-size: 16px;
+      color: var(--text-mid);
+    }
+    .module-card.open .module-toggle { transform: rotate(180deg); }
+    .biz.module-card.open .module-toggle { background: var(--biz-light); color: var(--biz); }
+    .tech.module-card.open .module-toggle { background: var(--tech-light); color: var(--tech); }
+    .cre.module-card.open .module-toggle { background: var(--cre-light); color: var(--cre); }
+    .sci.module-card.open .module-toggle { background: var(--sci-light); color: var(--sci); }
+
+    .module-body {
+      display: none;
+      padding: 0 28px 24px;
+      background: var(--white);
+    }
+    .module-card.open .module-body { display: block; }
+
+    /* ─── PROJECT LIST ─── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    @media (max-width: 680px) {
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+
+    .project-item {
+      background: var(--gray-bg);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .project-num {
+      font-size: 11px;
+      font-weight: 800;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .biz .project-num { background: var(--biz-light); color: var(--biz); }
+    .tech .project-num { background: var(--tech-light); color: var(--tech); }
+    .cre .project-num { background: var(--cre-light); color: var(--cre); }
+    .sci .project-num { background: var(--sci-light); color: var(--sci); }
+
+    .project-text {}
+    .project-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .project-desc {
+      font-size: 13px;
+      color: var(--text-mid);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 36px 32px;
+      font-size: 14px;
+    }
+    .footer strong { color: var(--teal); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 760px) {
+      .container { padding: 0 20px; }
+      .header { padding: 44px 20px 50px; }
+      .header-stats { gap: 24px; }
+      .track-content { padding: 36px 0; }
+      .module-header { padding: 18px 20px; }
+      .module-body { padding: 0 20px 20px; }
+    }
+    /* ─── TOPNAV ─── */
+    .topnav {
+      background: var(--navy);
+      padding: 12px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topnav-logo { color: var(--white); font-size: 14px; font-weight: 800; letter-spacing: 0.04em; text-decoration: none; }
+    .topnav-logo span { color: var(--teal); }
+    .topnav-back { color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 500; text-decoration: none; transition: color 0.15s; }
+    .topnav-back:hover { color: var(--white); }
+    .topnav-cta { background: var(--teal); color: var(--navy); font-weight: 700; font-size: 13px; padding: 7px 18px; border-radius: 30px; text-decoration: none; }
+    @media (max-width: 600px) { .topnav { padding: 12px 20px; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="topnav">
+  <a class="topnav-logo" href="../index.html">FUTURE SKILLS <span>ACADEMY</span></a>
+  <div style="display:flex;gap:20px;align-items:center;">
+    <a class="topnav-back" href="../index.html">← Назад до програми</a>
+    <a class="topnav-cta" href="../index.html#cta">Записатись</a>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">Future Skills Academy · Каталог проектів 2026</div>
+  <h1>200 проектів, які <span>готують до майбутнього</span></h1>
+  <p class="header-sub">Повний перелік навчальних проектів за чотирма треками. Кожен проект — реальна задача з реальними інструментами.</p>
+  <div class="header-stats">
+    <div class="hstat"><div class="hstat-num">4</div><div class="hstat-label">Треки</div></div>
+    <div class="hstat"><div class="hstat-num">20</div><div class="hstat-label">Модулі</div></div>
+    <div class="hstat"><div class="hstat-num">200</div><div class="hstat-label">Проекти</div></div>
+    <div class="hstat"><div class="hstat-num">2</div><div class="hstat-label">Роки навчання</div></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-section">
+  <div class="tabs-wrap">
+    <button class="tab-btn active" data-track="biz" onclick="switchTrack('biz', this)">
+      <span class="tab-icon">💼</span> Бізнес
+    </button>
+    <button class="tab-btn" data-track="tech" onclick="switchTrack('tech', this)">
+      <span class="tab-icon">💻</span> Технології
+    </button>
+    <button class="tab-btn" data-track="cre" onclick="switchTrack('cre', this)">
+      <span class="tab-icon">🎨</span> Творчість
+    </button>
+    <button class="tab-btn" data-track="sci" onclick="switchTrack('sci', this)">
+      <span class="tab-icon">🔬</span> Наука
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TRACK: БІЗНЕС
+════════════════════════════════════════════════════ -->
+<div id="track-biz" class="track-content active">
+  <div class="container">
+    <div class="track-header">
+      <div class="track-label biz">💼 Бізнес-трек</div>
+      <h2>Підприємництво, маркетинг і стратегія</h2>
+      <p>Від першої бізнес-ідеї до стратегії виходу на ринок. Реальні інструменти, кейси та практика.</p>
+    </div>
+    <div class="modules">
+
+      <!-- MODULE B1 -->
+      <div class="module-card biz open">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М1</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Підприємництво та стартапи</div>
+            <div class="module-meta">10 проектів · від ідеї до MVP</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item">
+              <div class="project-num">1</div>
+              <div class="project-text">
+                <div class="project-name">Моя перша бізнес-ідея</div>
+                <div class="project-desc">Аналізуємо 10 успішних дитячих продуктів (PopSocket, Mozartkugel) і формулюємо власну ідею за методом Design Thinking.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">2</div>
+              <div class="project-text">
+                <div class="project-name">Проблема і рішення</div>
+                <div class="project-desc">Виходимо на вулицю, проводимо 5 інтерв'ю і знаходимо реальний «біль» клієнта, який можна вирішити бізнесом.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">3</div>
+              <div class="project-text">
+                <div class="project-name">Мій MVP за тиждень</div>
+                <div class="project-desc">Створюємо мінімальний продукт і тестуємо на 5 реальних покупцях — як Airbnb запустився з фото квартири і сайту на коліні.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">4</div>
+              <div class="project-text">
+                <div class="project-name">Pitch Deck для інвестора</div>
+                <div class="project-desc">Готуємо 10-слайдну презентацію за структурою Shark Tank: проблема, рішення, ринок, команда, фінанси.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">5</div>
+              <div class="project-text">
+                <div class="project-name">Конкурентний аналіз</div>
+                <div class="project-desc">Порівнюємо Uber і Bolt: чому одна компанія виграє в конкретному місті — ціна, UX, локальна адаптація.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">6</div>
+              <div class="project-text">
+                <div class="project-name">Бізнес-модель Canvas</div>
+                <div class="project-desc">Заповнюємо повний шаблон Osterwalder для свого проекту: 9 блоків від ціннісної пропозиції до структури витрат.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">7</div>
+              <div class="project-text">
+                <div class="project-name">Юридична база бізнесу</div>
+                <div class="project-desc">ФОП, ТОВ, авторське право, торгова марка — що треба оформити до першого продажу і як не втратити ідею.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">8</div>
+              <div class="project-text">
+                <div class="project-name">Запуск за 7 днів</div>
+                <div class="project-desc">Спринт-запуск мікробізнесу в реальних умовах: день 1 — ідея, день 7 — перший продаж або відмова клієнта.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">9</div>
+              <div class="project-text">
+                <div class="project-name">Франшиза vs стартап</div>
+                <div class="project-desc">Вивчаємо моделі McDonald's і Пузатої Хати — коли краще купити готову систему, а коли будувати своє.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">10</div>
+              <div class="project-text">
+                <div class="project-name">Соціальний бізнес</div>
+                <div class="project-desc">Як Patagonia і «Свій до Свого» будують прибуток на цінностях: модель B Corp і подвійна місія компанії.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE B2 -->
+      <div class="module-card biz">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М2</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Маркетинг і просування</div>
+            <div class="module-meta">10 проектів · від TikTok до аналітики</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item">
+              <div class="project-num">1</div>
+              <div class="project-text">
+                <div class="project-name">ДНК бренду</div>
+                <div class="project-desc">Аналізуємо бренди Nike, Apple і ПриватБанк: чому ми їх впізнаємо і як побудувати таку ж впізнаваність.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">2</div>
+              <div class="project-text">
+                <div class="project-name">Портрет покупця</div>
+                <div class="project-desc">Створюємо детальний Customer Persona як Netflix: вік, страхи, мрії, канали комунікації і тригери покупки.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">3</div>
+              <div class="project-text">
+                <div class="project-name">Контент-стратегія</div>
+                <div class="project-desc">Пишемо 30-денний контент-план для Instagram-акаунту власного продукту: теми, формати, рубрики, хештеги.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">4</div>
+              <div class="project-text">
+                <div class="project-name">TikTok для бізнесу</div>
+                <div class="project-desc">Знімаємо вірусне відео і розбираємо алгоритм: hook, утримання, CTA — чому одне відео набирає 1M, а інше — 100.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">5</div>
+              <div class="project-text">
+                <div class="project-name">Таргетована реклама</div>
+                <div class="project-desc">Запускаємо тестову кампанію в Meta Ads на $5: аудиторії, креативи, A/B тест і перший звіт по результатах.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">6</div>
+              <div class="project-text">
+                <div class="project-name">Email і CRM</div>
+                <div class="project-desc">Пишемо серію з 3 листів для залучення клієнтів за методом Rozetka: welcome, follow-up, реактивація.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">7</div>
+              <div class="project-text">
+                <div class="project-name">Ціна і цінність</div>
+                <div class="project-desc">Чому iPhone коштує $1000 і люди щасливі: premium, value і cost-plus стратегії ціноутворення на реальних кейсах.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">8</div>
+              <div class="project-text">
+                <div class="project-name">Репутація і відгуки</div>
+                <div class="project-desc">Як Amazon управляє відгуками — кейс: одна зірка може коштувати мільйони. Стратегія роботи з негативом.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">9</div>
+              <div class="project-text">
+                <div class="project-name">Реферальна система</div>
+                <div class="project-desc">Будуємо партнерську програму як Dropbox: за 15 місяців отримали +3900% зростання через просте «запроси друга».</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="project-num">10</div>
+              <div class="project-text">
+                <div class="project-name">Маркетингова аналітика</div>
+                <div class="project-desc">Читаємо Google Analytics і приймаємо рішення на основі даних: bounce rate, funnel, конверсія — без здогадок.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE B3 -->
+      <div class="module-card biz">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М3</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Фінансова грамотність</div>
+            <div class="module-meta">10 проектів · гроші, інвестиції, P&L</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Бюджет і витрати</div><div class="project-desc">Складаємо щомісячний бюджет сімейного бізнесу в Google Sheets і знаходимо «дірки», де гроші йдуть непомітно.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Виручка vs прибуток</div><div class="project-desc">Чому Uber заробляє мільярди виручки та при цьому збитковий — розбираємо P&L і EBITDA простою мовою.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Інвестиції для початківців</div><div class="project-desc">Акції, ETF, криптовалюта, нерухомість: порівнюємо ризик і прибутковість на реальних даних за 10 років.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Пасивний дохід</div><div class="project-desc">5 джерел доходу без постійної роботи: YouTube-канал, дивіденди, оренда, курс, ліцензія — як побудувати кожен.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Кредит і реальна вартість</div><div class="project-desc">Розраховуємо справжню вартість iPhone у кредит на 2 роки: APR, переплата і коли краще відкласти.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Фінансовий план для кав'ярні</div><div class="project-desc">Повний розрахунок: стартові витрати, щомісячна виручка, точка беззбитковості, окупність за місяцями.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">P&L, баланс, Cash Flow</div><div class="project-desc">Три головні фінансові звіти будь-якого бізнесу — будуємо в Google Sheets і навчаємося їх читати.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Стартап-фінансування</div><div class="project-desc">Ангели, венчур, краудфандинг, гранти — як Monobank залучив перші гроші і чим відрізняються умови.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Податки підприємця</div><div class="project-desc">ФОП 1-ї і 3-ї групи, ПДВ, звітність — мінімум, який треба знати молодому підприємцю в Україні.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Уроки гучних банкрутств</div><div class="project-desc">Theranos, WeWork, FTX — аналізуємо, де саме була фінансова помилка і що треба було зробити інакше.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE B4 -->
+      <div class="module-card biz">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М4</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Управління командою</div>
+            <div class="module-meta">10 проектів · лідерство, Agile, мотивація</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Ролі в команді</div><div class="project-desc">Тест Belbin Team Roles: визначаємо свою роль (генератор, координатор, реалізатор) і практикуємо командний проект.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Переговори і конфлікти</div><div class="project-desc">Метод Harvard Negotiation: вирішуємо 3 реальні конфліктні сценарії без переможців і переможених.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Ефективні зустрічі</div><div class="project-desc">Як Google проводить Daily Stand-up за 15 хвилин — практикуємо формат і порівнюємо зі звичайними зборами.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Мистецтво делегування</div><div class="project-desc">Чому Ілон Маск не пише код і не відповідає на листи: практика делегування в реальному шкільному проекті.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Мотивація команди</div><div class="project-desc">Теорія Herzberg: гігієнічні фактори і мотиватори — чому Spotify платить більше за культуру, ніж за зарплату.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Agile і Scrum-спринт</div><div class="project-desc">Плануємо 2-тижневий спринт: backlog, daily, retro — управляємо шкільним проектом як технологічна команда.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">Лідерство vs менеджмент</div><div class="project-desc">Джек Ма проти Тіма Кука — два стилі управління: візіонер і операційний директор. Який потрібен вашому бізнесу?</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Зворотний зв'язок</div><div class="project-desc">Як Netflix проводить performance review без стресу: SBI-модель фідбеку і техніка «Ситуація — Вплив — Поведінка».</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Дистанційна команда</div><div class="project-desc">Notion, Slack, Trello, Figma — будуємо цифровий workspace і симулюємо тиждень роботи розподіленої команди.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Культура компанії</div><div class="project-desc">Valve (без менеджерів) і Zappos (щастя як KPI) — аналізуємо нестандартні культури і формулюємо свій кодекс.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE B5 -->
+      <div class="module-card biz">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М5</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Стратегія і зростання</div>
+            <div class="module-meta">10 проектів · масштаб, вихід на ринок, криза</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">SWOT-аналіз</div><div class="project-desc">Аналізуємо Нову Пошту і розробляємо стратегію виходу на польський ринок: сильні сторони, загрози, можливості.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Blue Ocean Strategy</div><div class="project-desc">Як Nintendo Wii завоювала ринок, ігноруючи PlayStation і Xbox — знаходимо «синій океан» у своїй ніші.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Масштабування бізнесу</div><div class="project-desc">Від кіоску до мережі: кейс Domino's Pizza і Пузатої Хати — системи, франшиза, технології, стандарти.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Вихід на міжнародний ринок</div><div class="project-desc">Що треба Uklon, щоб запуститись у Варшаві: локалізація, партнери, регуляції, перші 100 клієнтів.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Цифрова трансформація</div><div class="project-desc">Як IKEA переходить у цифру: уроки для малого бізнесу — які процеси автоматизувати першими.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Product-Market Fit</div><div class="project-desc">Як Notion знайшов аудиторію після 5 провальних версій — метрики PMF і тест «чи засмутишся без нас».</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">Партнерства і M&A</div><div class="project-desc">Стратегічні альянси і поглинання: як Apple придбала Shazam і що вона отримала — технологія, дані, команда.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Кризовий менеджмент</div><div class="project-desc">Airbnb у 2020: виручка впала на 80% за місяць. Розбираємо план порятунку і уроки для будь-якого бізнесу.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Сталий розвиток (ESG)</div><div class="project-desc">Чому Tesla і Oatly будують бізнес на екологічних цінностях і як ESG стає конкурентною перевагою.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Стратегія виходу з бізнесу</div><div class="project-desc">IPO, продаж стратегу, злиття або закриття — як правильно завершити бізнес і не втратити репутацію.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TRACK: ТЕХНОЛОГІЇ
+════════════════════════════════════════════════════ -->
+<div id="track-tech" class="track-content">
+  <div class="container">
+    <div class="track-header">
+      <div class="track-label tech">💻 Техно-трек</div>
+      <h2>Програмування, AI та кібербезпека</h2>
+      <p>Від перших рядків коду до власних AI-проектів. Ті самі інструменти, що використовує Google, SpaceX і Tesla.</p>
+    </div>
+    <div class="modules">
+
+      <!-- MODULE T1 -->
+      <div class="module-card tech open">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М1</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Програмування та алгоритми</div>
+            <div class="module-meta">10 проектів · Python, Git, OOP</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Мислення програміста</div><div class="project-desc">Декомпозиція, патерни, абстракція — розбираємо реальні завдання Google Engineers і вчимося думати кодом.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Python: перші кроки</div><div class="project-desc">Змінні, умови, цикли — пишемо гру «Вгадай число» з нуля і запускаємо в браузері через Replit.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Функції та модулі</div><div class="project-desc">Будуємо калькулятор калорій з функціями і готовими бібліотеками — перший проект, яким можна ділитися.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Алгоритми сортування</div><div class="project-desc">Візуалізуємо bubble sort проти quicksort — чому різниця в швидкості росте як сніговий ком із розміром даних.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Структури даних</div><div class="project-desc">Списки, словники, черги — пишемо систему черги для кав'ярні: хто зайшов першим, той і отримує каву.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Git та версіонування</div><div class="project-desc">Commit, branch, merge, pull request — працюємо як команда GitHub на спільному проекті з однокласниками.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">Рекурсія і фрактали</div><div class="project-desc">Вежі Ханоя і дерево Піфагора — пишемо рекурсивні алгоритми і малюємо математичну красу кодом.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Регулярні вирази</div><div class="project-desc">Парсимо номери телефонів і email з тексту — інструмент, яким користується LinkedIn і кожен data engineer.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Об'єктно-орієнтоване програмування</div><div class="project-desc">Клас «Тварина», успадкування, поліморфізм — будуємо цифровий зоопарк і розуміємо архітектуру великих систем.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Тестування коду</div><div class="project-desc">Unit-тести для свого проекту як у Facebook Engineering: пишемо тести, що «падають», потім код, що їх «проходить».</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE T2 -->
+      <div class="module-card tech">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М2</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Штучний інтелект та дані</div>
+            <div class="module-meta">10 проектів · ML, нейромережі, ChatGPT</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Що таке AI насправді</div><div class="project-desc">Нейромережі, машинне навчання, deep learning — від ImageNet до ChatGPT: як комп'ютер вчиться на прикладах.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Збір і очищення даних</div><div class="project-desc">Збираємо CSV-набір даних про ціни квартир у Києві, чистимо помилки і робимо перший аналіз у pandas.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Перша ML-модель</div><div class="project-desc">Тренуємо лінійну регресію для прогнозу оцінок за кількістю годин навчання — і перевіряємо на реальних даних.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Нейронна мережа з нуля</div><div class="project-desc">Навчаємо просту мережу розпізнавати рукописні цифри (MNIST) — 60 000 прикладів і 99% точності.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Як працює ChatGPT</div><div class="project-desc">Токени, attention, fine-tuning — розбираємо архітектуру GPT простими словами і пробуємо обмеження моделі.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Prompt Engineering</div><div class="project-desc">10 технік ефективних промптів для ChatGPT і Gemini: chain-of-thought, few-shot, role prompting — з прикладами.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">Computer Vision</div><div class="project-desc">Розпізнавання об'єктів через OpenCV — будуємо детектор масок або підрахунок людей на фото з датасету.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Рекомендаційні системи</div><div class="project-desc">Як Netflix і TikTok вирішують, що нам показувати — collaborative filtering на прикладі рейтингів фільмів.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">AI-етика і упередженість</div><div class="project-desc">Bias в алгоритмах: кейс Amazon HR (дискримінація жінок) і расова упередженість у кредитних моделях банків.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Власний AI-чат-бот</div><div class="project-desc">Будуємо чат-бот для шкільної бібліотеки через Dialogflow або OpenAI API — він відповідає на питання про книжки.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE T3 -->
+      <div class="module-card tech">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М3</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Веб-розробка та застосунки</div>
+            <div class="module-meta">10 проектів · HTML, React, backend, deploy</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">HTML і CSS з нуля</div><div class="project-desc">Будуємо особисту сторінку-портфоліо за 2 уроки — перший сайт у мережі, посилання яким можна пишатися.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">JavaScript і DOM</div><div class="project-desc">DOM-маніпуляції і події: робимо інтерактивний квіз про знаменитостей з рахунком і анімацією відповідей.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">React: компоненти і стан</div><div class="project-desc">Будуємо To-Do List додаток із useState і props — перший крок до розуміння архітектури Facebook і Airbnb.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Робота з API</div><div class="project-desc">Отримуємо дані погоди через OpenWeather API і відображаємо на красивому дашборді з іконками і графіком.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Backend: Node.js сервер</div><div class="project-desc">Створюємо REST API для шкільного розкладу — Express.js, маршрути, відповіді JSON, статус-коди.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Бази даних і SQL</div><div class="project-desc">SQLite: зберігаємо список учнів і оцінок, пишемо SELECT, JOIN, GROUP BY — запитуємо дані як справжній DBA.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">Автентифікація</div><div class="project-desc">Логін через Google OAuth, JWT-токени, захищені маршрути — реалізуємо те, що є в кожному сучасному сайті.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Деплой у хмару</div><div class="project-desc">Публікуємо свій сайт на Vercel за 10 хвилин, підключаємо домен і налаштовуємо автодеплой із GitHub.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">PWA — сайт як застосунок</div><div class="project-desc">Service Worker, manifest, офлайн-режим — перетворюємо веб-сайт на мобільний додаток без App Store.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">UX/UI прототипування</div><div class="project-desc">Проектуємо інтерфейс у Figma за принципами Google Material Design і тестуємо usability на 5 користувачах.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE T4 -->
+      <div class="module-card tech">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М4</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Кібербезпека</div>
+            <div class="module-meta">10 проектів · захист, злам, OSINT</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Основи безпеки</div><div class="project-desc">CIA-тріада: конфіденційність, цілісність, доступність — розбираємо на кейсах злому PlayStation Network і Sony Pictures.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Паролі та хешування</div><div class="project-desc">Чому MD5 вже не захищає: зламуємо хеш через rainbow table і вчимося правильно солити паролі (bcrypt).</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Фішинг і соцінженерія</div><div class="project-desc">Розпізнаємо реальні фішингові листи і будуємо симулятор атаки для навчання класу — без реального шкідництва.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Мережева безпека</div><div class="project-desc">Сканування портів через Nmap, Wireshark — аудит безпеки шкільної мережі і звіт з рекомендаціями.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Шифрування повідомлень</div><div class="project-desc">RSA і AES: пишемо власний шифратор повідомлень на Python — від відкритого тексту до нечитабельного і назад.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">SQL ін'єкції</div><div class="project-desc">Знаходимо і закриваємо класичну вразливість у навчальній базі — розуміємо, чому параметризовані запити обов'язкові.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">OSINT-розслідування</div><div class="project-desc">Збираємо відкриті дані про компанію як журналісти Bellingcat — Google Dorks, Shodan, метадані фото.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Захист цифрового сліду</div><div class="project-desc">2FA, менеджер паролів, VPN, HTTPS — аудит власної безпеки і план захисту акаунтів за 1 годину.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">CTF — Capture The Flag</div><div class="project-desc">Беремо участь у змаганні з кібербезпеки для початківців: стеганографія, крипто, web — командна гра.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Кар'єра в кібербезпеці</div><div class="project-desc">Bug Bounty, pentest, SOC analyst, CISO — карта ролей від стажера до директора з реальними зарплатами 2025.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE T5 -->
+      <div class="module-card tech">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М5</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Роботика та IoT</div>
+            <div class="module-meta">10 проектів · Arduino, Raspberry Pi, дрони</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Arduino: перший проект</div><div class="project-desc">Підключаємо LED, кнопку, резистор — основи електронних схем і перший мигаючий «Hello World» апаратного світу.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Сенсори і дані</div><div class="project-desc">Збираємо температуру і вологість з DHT22, відправляємо в Google Sheets і будуємо автоматичний графік.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Робот-лінійний слідкувач</div><div class="project-desc">Мотори, драйвер L298N, ІЧ-сенсор — збираємо робота, що їде по чорній лінії як на заводі Tesla.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">3D-проектування і друк</div><div class="project-desc">Проектуємо в TinkerCAD корпус для пристрою і друкуємо на 3D-принтері — від ідеї до фізичного об'єкта.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Розумна лампа через Telegram</div><div class="project-desc">ESP32 підключається до Wi-Fi, слухає Telegram-бота і вмикає LED — основа будь-якого розумного дому.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Raspberry Pi сервер</div><div class="project-desc">Будуємо міні-сервер для домашньої камери відеоспостереження: motion detection і відправка фото в Telegram.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">Програмування дрона</div><div class="project-desc">Програмуємо маршрут DJI Tello через Python API у симуляторі — злет, поворот, посадка кодом.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Симуляція автопілота</div><div class="project-desc">Алгоритм autopilot у середовищі Webots: сенсори, PID-регулятор, уникнення перешкод — як Tesla FSD у мініатюрі.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Промисловий IoT</div><div class="project-desc">Аналізуємо дані з «розумної фабрики» і знаходимо аномалії машинного навчання — основа Industry 4.0.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Моніторинг якості повітря</div><div class="project-desc">IoT-система з PM2.5 сенсором для школи: дані в реальному часі, карта, алерт коли повітря погіршилось.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TRACK: ТВОРЧІСТЬ
+════════════════════════════════════════════════════ -->
+<div id="track-cre" class="track-content">
+  <div class="container">
+    <div class="track-header">
+      <div class="track-label cre">🎨 Творчий трек</div>
+      <h2>Дизайн, відео, музика і сторітелінг</h2>
+      <p>Творчість як професія і суперсила. Інструменти, які використовують Netflix, Spotify і провідні студії світу.</p>
+    </div>
+    <div class="modules">
+
+      <!-- MODULE C1 -->
+      <div class="module-card cre open">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М1</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Дизайн і брендинг</div>
+            <div class="module-meta">10 проектів · Figma, типографіка, айдентика</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Основи композиції</div><div class="project-desc">Правило третин, золотий перетин, негативний простір — аналізуємо логотипи Apple, Airbnb і відтворюємо принципи.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Колір і типографіка</div><div class="project-desc">Будуємо брендбук для уявного продукту: колірна палітра, шрифтові пари, модульна сітка — повний гайдлайн.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Figma для початківців</div><div class="project-desc">Проектуємо мобільний екран за стандартами Google Material Design — компоненти, автолейаут, styles.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Ілюстрація та іконки</div><div class="project-desc">Малюємо набір із 10 іконок для освітнього застосунку в єдиному стилі — flat, outline або neumorphism.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Дизайн упаковки</div><div class="project-desc">Розробляємо дизайн упаковки для продукту шкільного стартапу: від мудборду до готового мокапу в Figma.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Instagram-шаблони</div><div class="project-desc">Дизайн системи для соцмереж: сітка, сторіс, обкладинки хайлайтів — єдиний візуальний стиль бренду.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">Motion design: анімований логотип</div><div class="project-desc">Анімуємо логотип в After Effects: bounce, ease in/out, morph — 5-секундна заставка для YouTube-каналу.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">UI-кіт і дизайн-система</div><div class="project-desc">Розробляємо компонентну бібліотеку для мобільного додатку: кнопки, поля, картки, навігація, теми.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Design Sprint</div><div class="project-desc">За 5 днів від проблеми до прототипу: метод Google Ventures — map, sketch, decide, prototype, test.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Портфоліо дизайнера</div><div class="project-desc">Публікуємо роботи на Behance і готуємо PDF-кейс: проблема, процес, рішення — як мислить дизайнер.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE C2 -->
+      <div class="module-card cre">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М2</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Відео та контент-продакшн</div>
+            <div class="module-meta">10 проектів · TikTok, YouTube, документальне</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Структура сторітелінгу</div><div class="project-desc">Герой, конфлікт, трансформація — аналізуємо рекламу Nike «Just Do It» і Dove «Real Beauty» за трьохактною структурою.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Сценарій і раскадровка</div><div class="project-desc">Пишемо сценарій і малюємо storyboard для 60-секундного ролика — кожен кадр і кожна репліка заплановані.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Зйомка на смартфон</div><div class="project-desc">Правило кадру, природне світло, петличний мікрофон — знімаємо міні-документальний про когось із класу.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Монтаж у CapCut/Premiere</div><div class="project-desc">Ритм, L-cut, J-cut, кольорова корекція — редагуємо відео так, щоб глядач не міг зупинитися.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Вірусний TikTok-ролик</div><div class="project-desc">Hook за 3 секунди, trend-jacking, CTA — знімаємо і аналізуємо, чому деякі відео набирають мільйони без реклами.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Запуск YouTube-каналу</div><div class="project-desc">Стратегія, SEO-заголовки, обкладинки — запускаємо освітній канал і отримуємо перші 100 підписників органічно.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">Подкаст з нуля</div><div class="project-desc">Записуємо перший епізод: структура, звуковий дизайн, музичний інтро — публікуємо на Spotify і Apple Podcasts.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">AI-відео: Runway і Sora</div><div class="project-desc">Генеруємо відео через AI-інструменти — розбираємо можливості, обмеження і де AI допомагає, а де заважає творчості.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Рекламний ролик</div><div class="project-desc">Знімаємо 30-секундну рекламу продукту з командою: режисер, оператор, актори — як Coca-Cola, тільки в класі.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Документальне інтерв'ю</div><div class="project-desc">Проводимо інтерв'ю з місцевим підприємцем і монтуємо 3-хвилинний доку — питання, монтаж, підзаголовки.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE C3 -->
+      <div class="module-card cre">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М3</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Музика та звуковий дизайн</div>
+            <div class="module-meta">10 проектів · DAW, звук, AI-музика</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Музична теорія на практиці</div><div class="project-desc">Ноти, акорди, гами — чому Billie Eilish і The Weeknd звучать так атмосферно: мінорні прогресії і low-bass техніка.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Перший трек у DAW</div><div class="project-desc">Записуємо бітову основу у GarageBand або FL Studio: ударні, бас, мелодія — перший завершений трек.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Sound Design</div><div class="project-desc">Синтезуємо звуки природи і роботів для гри або кіно — від синусоїди до повноцінного ефекту.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Музика для відео</div><div class="project-desc">Композуємо фонову музику під конкретну сцену — темп, тональність і динаміка підсилюють емоцію відео.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Семплування і ремікс</div><div class="project-desc">Семплуємо як Kanye West і Daft Punk: правова сторона (sample clearance) і творчий процес перетворення звуку.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">AI-музика: Suno і Udio</div><div class="project-desc">Генеруємо трек через AI — де штучний інтелект допомагає, де шкодить унікальності і чи замінить він музикантів.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">Аудіо для подкасту</div><div class="project-desc">Мастеринг голосу в Adobe Audition: noise reduction, EQ, компресія — звук студійної якості з домашнього мікрофона.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Джингл для бренду</div><div class="project-desc">Пишемо 5-секундний аудіо-логотип як McDonald's «I'm Lovin' It» — мелодія, що залишається у пам'яті назавжди.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Звукові ефекти (SFX)</div><div class="project-desc">Записуємо і обробляємо реальні звуки для бібліотеки SFX: кроки, двері, дощ — foley як у Голлівуді.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Лайв-перформанс</div><div class="project-desc">Готуємо виступ з live-looping або DJ-сетом — реальний виступ перед аудиторією класу чи школи.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE C4 -->
+      <div class="module-card cre">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М4</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Письмо і сторітелінг</div>
+            <div class="module-meta">10 проектів · есе, копірайтинг, сценарій</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Авторський голос</div><div class="project-desc">Знаходимо власний стиль через аналіз Ремарка, Забужко і Лінди Баррі — що робить текст впізнаваним.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Есе-портрет</div><div class="project-desc">Пишемо 500-слівний портрет реальної людини журналістськими техніками: деталь, цитата, контекст, висновок.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Глибокі персонажі</div><div class="project-desc">Бекстористія, мотивація, арка змін — чому Вальтер Вайт і Джоан із Succession такі переконливі.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Побудова світу</div><div class="project-desc">Фантастика і фентезі: географія, культура, мова — як Толкін і Sanderson створюють світи, в які вірить мільярд людей.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Журналістика і факт-чекінг</div><div class="project-desc">Розслідування в соцмережах методами Bellingcat — перевіряємо фото і відео, відрізняємо фейк від правди.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Копірайтинг: формула AIDA</div><div class="project-desc">Увага, Інтерес, Бажання, Дія — пишемо рекламний текст для Rozetka і порівнюємо конверсії двох варіантів.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">Контент для різних платформ</div><div class="project-desc">LinkedIn vs TikTok vs Twitter — адаптуємо одну ідею для трьох аудиторій: тон, формат, довжина, CTA.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Книжковий проект</div><div class="project-desc">Пишемо 3 розділи власної книжки і отримуємо читацький фідбек від однокласників — реальна редактура.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Сценарій для гри</div><div class="project-desc">Нелінійні діалоги і вибіркові рішення як у The Witcher або Disco Elysium — пишемо гілку з трьома кінцівками.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Медіаграмотність</div><div class="project-desc">Відрізняємо маніпуляцію, пропаганду і сатиру в українських і світових ЗМІ — інструментарій критичного читача.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE C5 -->
+      <div class="module-card cre">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М5</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Фотографія та AR/VR</div>
+            <div class="module-meta">10 проектів · мобільне фото, AR-фільтри, AI-зображення</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Трикутник експозиції</div><div class="project-desc">ISO, витримка, діафрагма — розбираємо на прикладах National Geographic і знімаємо портрети у трьох режимах.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Мобільна фотографія</div><div class="project-desc">10 кадрів у стилі Magnum Photos: вулиця, портрет, натюрморт — тільки смартфон, ніяких фільтрів.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Авторська обробка</div><div class="project-desc">Lightroom presets і Photoshop масочний монтаж — створюємо підпис стиль, що відрізняє наші фото від усіх.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Комерційна фудфото</div><div class="project-desc">Знімаємо меню для кав'ярні: стайлінг їжі, відбивачі, кутові ракурси — рекламний знімок за 1 годину.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Фотоісторія без слів</div><div class="project-desc">10 кадрів, що розповідають одну історію без підписів — як Sebastião Salgado і Henri Cartier-Bresson.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">AR-фільтр для Instagram</div><div class="project-desc">Будуємо власний Augmented Reality фільтр через Meta SparkAR — ефект, яким поділяться друзі.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">VR і 360° відео</div><div class="project-desc">Знімаємо 360° відео школи або вулиці і публікуємо на YouTube VR — перший досвід об'ємного контенту.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Midjourney і AI-ілюстрації</div><div class="project-desc">Генеруємо зображення через Midjourney: промпт-інженерія для художника — стиль, композиція, деталі.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Цифрове мистецтво і NFT</div><div class="project-desc">Що таке NFT: технологія, ринок, кейс Beeple ($69M) і українські цифрові художники — можливості і ризики.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Арт-директинг кампанії</div><div class="project-desc">Готуємо мудборд і знімальний план для рекламної кампанії бренду — від ідеї до технічного завдання команді.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TRACK: НАУКА
+════════════════════════════════════════════════════ -->
+<div id="track-sci" class="track-content">
+  <div class="container">
+    <div class="track-header">
+      <div class="track-label sci">🔬 Науковий трек</div>
+      <h2>Математика, фізика, біологія та екологія</h2>
+      <p>Наука через реальні проблеми — від CRISPR до клімату. Мислення вченого і інструменти дослідника.</p>
+    </div>
+    <div class="modules">
+
+      <!-- MODULE S1 -->
+      <div class="module-card sci open">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М1</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Математика та статистика</div>
+            <div class="module-meta">10 проектів · ймовірність, моделювання, оптимізація</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Ймовірність і ризики</div><div class="project-desc">Від гри в кості до страхових полісів і казино — розраховуємо ймовірності і розуміємо, чому будинок завжди виграє.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Статистика в дії</div><div class="project-desc">Середнє, медіана, стандартне відхилення — аналізуємо реальні дані COVID-19 і пояснюємо, чому середнє обманює.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Функції і зростання</div><div class="project-desc">Моделюємо ріст TikTok через показникову функцію — від 1 млн до 1 млрд: коли лінійна модель хибна.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Матриці і 3D-графіка</div><div class="project-desc">Лінійна алгебра у 3D-іграх і нейронних мережах — перемножуємо матриці і обертаємо куб у просторі.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Комбінаторика і паролі</div><div class="project-desc">Скільки різних паролів можна скласти з 8 символів — від комбінаторики до криптографії і генетики.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Теорія ігор</div><div class="project-desc">Дилема в'язня і Nash Equilibrium — чому країни не роззброюються і як кооперація змінює стратегію.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">Складний відсоток</div><div class="project-desc">Рахуємо пенсійний фонд через Excel і розуміємо, чому 10 років різниці між початком інвестицій коштують мільйон.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Топологія і простір</div><div class="project-desc">Вузли, поверхні Мьобіус, торуси — математика форм, яку використовує NASA для орбіт і Pixar для анімації.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Оптимізація і градієнт</div><div class="project-desc">Градієнтний спуск — як Google мінімізує помилку пошуку і як та сама математика навчає нейромережі.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Модель поширення інфекції</div><div class="project-desc">SIR-модель в Python: симулюємо епідемію з різними параметрами R0 і бачимо, чому вакцинація рятує тисячі.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE S2 -->
+      <div class="module-card sci">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М2</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Фізика та інженерія</div>
+            <div class="module-meta">10 проектів · механіка, квантова фізика, нано</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Механіка через Angry Birds</div><div class="project-desc">Закони Ньютона, траєкторії, імпульс — розраховуємо реальні польоти і пояснюємо фізику улюбленої гри.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Термодинаміка і Tesla</div><div class="project-desc">Ентропія, ефективність теплових машин — чому електромотор Tesla у 4 рази ефективніший за двигун внутрішнього згоряння.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Електрика своїми руками</div><div class="project-desc">Закон Ома, індукція — будуємо простий електромотор із батарейки, дроту і магніту за 15 хвилин.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Електромагнітний спектр</div><div class="project-desc">Від рентгену до Wi-Fi і гамма-випромінювання — весь спектр у застосуваннях: медицина, зв'язок, мікрохвильова піч.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Квантовий комп'ютер</div><div class="project-desc">Суперпозиція і заплутаність без складної математики — чому IBM і Google будують комп'ютери з кубітів.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Аеродинаміка SpaceX</div><div class="project-desc">Підйомна сила, хвильовий опір, реактивна тяга — як Falcon 9 повертається і вертикально сідає на платформу.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">Матеріали майбутнього</div><div class="project-desc">Графен, метаматеріали, смарт-тканини, вуглецеве волокно — властивості і де вже застосовується сьогодні.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Інженерна задача: міст</div><div class="project-desc">Будуємо найміцніший міст із 50 паличок і клею — трикутники, арки, ферми: геометрія як основа конструкцій.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Акустика і звук</div><div class="project-desc">Реверберація, стоячі хвилі, шумоізоляція — чому концертний зал Carnegie Hall звучить інакше за шкільний клас.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Нанотехнології</div><div class="project-desc">Що таке nano-scale: адресна доставка ліків у медицині, нанотранзистори в чипах iPhone — самозбірні структури.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE S3 -->
+      <div class="module-card sci">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М3</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Біологія та здоров'я</div>
+            <div class="module-meta">10 проектів · CRISPR, нейробіологія, медицина майбутнього</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">CRISPR і редагування геному</div><div class="project-desc">Як CRISPR-Cas9 вирізає і вставляє ДНК — симулятор редагування і дискусія: де межа між лікуванням і дизайном дитини.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Клітина і мітоз</div><div class="project-desc">Органели і клітинний цикл — відтворюємо мітоз через покрокову анімацію в Google Slides і знімаємо тайм-лапс.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Еволюція через симуляцію</div><div class="project-desc">Природний відбір у реальному часі через симулятор — від Дарвіна до AI-assisted evolution у лабораторіях.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Мікробіом і мозок</div><div class="project-desc">100 трильйонів бактерій усередині нас — як пробіотики, дієта і стрес впливають на когнітивні функції.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Нейропластичність</div><div class="project-desc">Як мозок формує нові зв'язки при навчанні — техніки ефективного запам'ятовування з нейробіологічним обґрунтуванням.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Вірус, вакцина і mRNA</div><div class="project-desc">Будова вірусу і механізм вакцини — кейс COVID-19 і технологія mRNA, яка змінила фармацевтику назавжди.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">ГМО: факти і міфи</div><div class="project-desc">Золотий рис, інсулін, Bt-кукурудза — відрізняємо науку від страхів: що говорять рецензовані дослідження.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Біохакінг і дані здоров'я</div><div class="project-desc">Трекер сну, HRV, VO2max — аналізуємо власні дані за тиждень і складаємо науково обґрунтований план оптимізації.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Синтетична біологія</div><div class="project-desc">Дизайн живих організмів від нуля: флуоресцентні рибки, біопаливо із дріжджів, пластикоїдні бактерії.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Медицина майбутнього</div><div class="project-desc">AI-діагностика раку по фото, 3D-друк органів, телемедицина в Україні — що вже реально і що буде через 10 років.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE S4 -->
+      <div class="module-card sci">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М4</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Хімія та матеріали</div>
+            <div class="module-meta">10 проектів · їжа, батареї, зелена хімія</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Хімічні зв'язки</div><div class="project-desc">Іонні, ковалентні, металічні — чому вода рідина при кімнатній температурі, а алмаз є найтвердішим матеріалом.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Хімія їжі</div><div class="project-desc">Реакція Майяра (чому хліб рум'яніє), E-числа і молекулярна кухня Heston Blumenthal — наука на тарілці.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Пластик і мікропластик</div><div class="project-desc">PETE, HDPE, BPA — хімія упаковки і проблема мікропластику в океані, крові і легенях: що робить наука.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Акумулятор Tesla</div><div class="project-desc">Електрохімія літій-іонної батареї — інтеркаляція, деградація, чому не можна заряджати до 100% щодня.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Зелена хімія</div><div class="project-desc">Замінники пластику (PLA, PHA), біорозкладні матеріали — стартапи, що вирішують проблему, яку хімія й створила.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Косметична хімія</div><div class="project-desc">Що насправді в складі шампуню і SPF50 — читаємо INCI-список і розуміємо, за що ми платимо в дорогих кремах.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">Хімія горіння</div><div class="project-desc">Безпечне вивчення реакцій горіння, ракетного палива SpaceX — окисники, паливо, питомий імпульс.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Вирощування кристалів</div><div class="project-desc">Вирощуємо кристали мідного купоросу і снігових зірочок — кристалографія під мікроскопом і 3D-моделювання.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Аналітична хімія</div><div class="project-desc">Спектроскопія і хроматографія: як поліція визначає наркотики, а NASA — склад астероїдів по спектру.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Матеріали майбутнього</div><div class="project-desc">Аерогель (найлегший твердий матеріал), вуглецеві нанотрубки, рідкий метал — властивості і де вже застосовуються.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE S5 -->
+      <div class="module-card sci">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-num">М5</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Екологія та майбутнє планети</div>
+            <div class="module-meta">10 проектів · клімат, енергія, розумне місто</div>
+          </div>
+          <div class="module-toggle">▼</div>
+        </div>
+        <div class="module-body">
+          <div class="projects-grid">
+            <div class="project-item"><div class="project-num">1</div><div class="project-text"><div class="project-name">Зміна клімату: дані і дії</div><div class="project-desc">Графіки CO2 і температур за 150 років — від Паризької угоди до конкретних дій у своєму місті цього тижня.</div></div></div>
+            <div class="project-item"><div class="project-num">2</div><div class="project-text"><div class="project-name">Відновлювана енергія</div><div class="project-desc">Сонце, вітер, водень, геотермал — розраховуємо реальний енергобаланс школи і план переходу на зелену енергію.</div></div></div>
+            <div class="project-item"><div class="project-num">3</div><div class="project-text"><div class="project-name">Кругова економіка</div><div class="project-desc">Cradle-to-cradle: як IKEA і Patagonia переробляють свої продукти — від лінійної моделі до замкненого циклу.</div></div></div>
+            <div class="project-item"><div class="project-num">4</div><div class="project-text"><div class="project-name">Збереження біорізноманіття</div><div class="project-desc">Червоні списки IUCN, дрони і AI проти браконьєрства — як технології рятують носорогів і китів.</div></div></div>
+            <div class="project-item"><div class="project-num">5</div><div class="project-text"><div class="project-name">Глобальна водна криза</div><div class="project-desc">Мікропластик, опріснення, права на воду — 2 млрд людей без чистої води: технологічні і політичні рішення.</div></div></div>
+            <div class="project-item"><div class="project-num">6</div><div class="project-text"><div class="project-name">Розумне місто</div><div class="project-desc">Сенсори, дані, адаптивна інфраструктура — аналізуємо проект Smart City Київ і порівнюємо з Сінгапуром.</div></div></div>
+            <div class="project-item"><div class="project-num">7</div><div class="project-text"><div class="project-name">Продовольча безпека</div><div class="project-desc">Вертикальні ферми, комахи як їжа, точне землеробство — як нагодувати 10 млрд людей до 2050 року.</div></div></div>
+            <div class="project-item"><div class="project-num">8</div><div class="project-text"><div class="project-name">Космічне сміття</div><div class="project-desc">Синдром Кесслера — 27 000 об'єктів на орбіті: як SpaceX і ESA вирішують проблему, що загрожує всім супутникам.</div></div></div>
+            <div class="project-item"><div class="project-num">9</div><div class="project-text"><div class="project-name">Карта забруднення повітря</div><div class="project-desc">Будуємо карту якості повітря свого міста через PM2.5 датчики і відкриті дані — реальний екоактивізм із цифрами.</div></div></div>
+            <div class="project-item"><div class="project-num">10</div><div class="project-text"><div class="project-name">Мій вуглецевий слід</div><div class="project-desc">Рахуємо особистий carbon footprint і розробляємо реалістичний план дій — конкретні кроки, не лише гасла.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Future Skills Academy</strong> · Key.study / Study Academy · Старт: Вересень 2026<br>
+  200 проектів · 4 треки · 20 модулів · Платформа Talented<br>
+  <a href="../index.html" style="color:var(--teal);text-decoration:none;font-size:13px;">← Повернутися до програми</a>
+</div>
+
+<script>
+  function switchTrack(track, btn) {
+    // update tabs
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    // update content
+    document.querySelectorAll('.track-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('track-' + track).classList.add('active');
+    // scroll to top of tabs
+    document.querySelector('.tabs-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function toggleModule(header) {
+    const card = header.parentElement;
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>

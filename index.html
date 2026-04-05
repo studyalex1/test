@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Future Skills Academy — Підготовка до AI-майбутнього</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F2044;
+      --navy-mid: #1A3A6B;
+      --teal: #00C9A7;
+      --teal-light: #E0F7F4;
+      --biz: #FF6B35;
+      --biz-light: #FFF0EB;
+      --tech: #2196F3;
+      --tech-light: #E3F2FD;
+      --cre: #9B27AF;
+      --cre-light: #F3E5F5;
+      --sci: #2ECC71;
+      --sci-light: #E8F8F0;
+      --gray-bg: #F7F9FC;
+      --gray-light: #EEF2F7;
+      --text: #1A1A2E;
+      --text-mid: #4A5568;
+      --text-light: #718096;
+      --white: #FFFFFF;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(15,32,68,0.10);
+      --shadow-sm: 0 2px 10px rgba(15,32,68,0.07);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 32px; }
+
+    /* ─── HERO ─────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1a4a8a 100%);
+      color: var(--white);
+      padding: 80px 32px 90px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(0,201,167,0.15) 0%, transparent 60%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 40px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 70px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--teal); }
+    .hero-tagline {
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 400;
+      color: rgba(255,255,255,0.80);
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.60);
+      max-width: 580px;
+      margin: 0 auto 52px;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius);
+      padding: 18px 28px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      min-width: 110px;
+    }
+    .hero-stat-num {
+      display: block;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--teal);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.70);
+      line-height: 1.4;
+    }
+
+    /* ─── SECTIONS ──────────────────────────────────────────── */
+    section { padding: 80px 0; }
+    section.alt { background: var(--gray-bg); }
+    .section-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: var(--teal-light);
+      padding: 5px 14px;
+      border-radius: 40px;
+      margin-bottom: 18px;
+    }
+    .section-tag.biz { color: var(--biz); background: var(--biz-light); }
+    .section-tag.tech { color: var(--tech); background: var(--tech-light); }
+    .section-tag.cre { color: var(--cre); background: var(--cre-light); }
+    .section-tag.sci { color: var(--sci); background: var(--sci-light); }
+    h2 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      color: var(--navy);
+    }
+    h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--text-mid);
+      max-width: 680px;
+      margin-bottom: 48px;
+      line-height: 1.8;
+    }
+    p { color: var(--text-mid); line-height: 1.8; margin-bottom: 16px; }
+
+    /* ─── PROBLEM CARDS ─────────────────────────────────────── */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .problem-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 28px 28px 28px;
+      box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--navy);
+    }
+    .problem-card .icon {
+      font-size: 30px;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .problem-card h3 { font-size: 17px; margin-bottom: 8px; }
+    .problem-card p { font-size: 14px; margin: 0; }
+
+    /* ─── STRUCTURE / WEEK VISUAL ───────────────────────────── */
+    .week-visual {
+      display: grid;
+      grid-template-columns: 1fr 32px 1fr 32px 1fr 32px 1fr;
+      gap: 0;
+      align-items: center;
+      margin-top: 44px;
+    }
+    .week-block {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+    }
+    .week-block.main { border-top: 5px solid var(--navy); }
+    .week-block.project { border-top: 5px solid var(--teal); }
+    .week-block.platform { border-top: 5px solid var(--biz); background: var(--biz-light); }
+    .week-block .day-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+    .week-block .session-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+    .week-block h3 { font-size: 16px; margin-bottom: 8px; }
+    .week-block p { font-size: 13px; margin: 0; }
+    .week-arrow {
+      text-align: center;
+      font-size: 22px;
+      color: var(--text-light);
+    }
+    .week-details {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .detail-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .detail-box h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .detail-box ul { list-style: none; }
+    .detail-box ul li {
+      font-size: 14px;
+      color: var(--text-mid);
+      padding: 5px 0;
+      padding-left: 22px;
+      position: relative;
+    }
+    .detail-box ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    /* ─── PROFORIENTATION ───────────────────────────────────── */
+    .profori-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .step-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+    .step-num {
+      width: 38px; height: 38px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800;
+      margin: 0 auto 14px;
+    }
+    .step-card h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 7px; }
+    .step-card p { font-size: 13px; margin: 0; }
+
+    /* ─── TRACKS ────────────────────────────────────────────── */
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      margin-top: 44px;
+    }
+    .track-card {
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      background: var(--white);
+      border-top: 5px solid var(--navy);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .track-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .track-card.biz { border-top-color: var(--biz); }
+    .track-card.tech { border-top-color: var(--tech); }
+    .track-card.cre { border-top-color: var(--cre); }
+    .track-card.sci { border-top-color: var(--sci); }
+    .track-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+    .track-name {
+      font-size: 18px; font-weight: 800; color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .track-eng { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 14px; }
+    .track-card p { font-size: 14px; margin-bottom: 14px; }
+    .track-skills { list-style: none; }
+    .track-skills li {
+      font-size: 13px;
+      color: var(--text-mid);
+      padding: 4px 0;
+      padding-left: 18px;
+      position: relative;
+    }
+    .track-skills li::before { content: '◆'; position: absolute; left: 0; font-size: 7px; top: 8px; }
+    .track-card.biz .track-skills li::before { color: var(--biz); }
+    .track-card.tech .track-skills li::before { color: var(--tech); }
+    .track-card.cre .track-skills li::before { color: var(--cre); }
+    .track-card.sci .track-skills li::before { color: var(--sci); }
+
+    /* ─── 2-COL LAYOUT ──────────────────────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .two-col.rev { direction: rtl; }
+    .two-col.rev > * { direction: ltr; }
+    .visual-block {
+      background: var(--gray-bg);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+    }
+    .visual-block .big-icon { font-size: 80px; display: block; margin-bottom: 16px; }
+    .visual-block p { font-size: 15px; max-width: 300px; margin: 0 auto; }
+
+    /* ─── AI BLOCK ──────────────────────────────────────────── */
+    .ai-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .ai-feature {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+      border-left: 4px solid var(--teal);
+    }
+    .ai-feature .icon { font-size: 22px; margin-bottom: 10px; display: block; }
+    .ai-feature h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .ai-feature p { font-size: 13px; margin: 0; }
+
+    /* ─── RESULTS TIMELINE ──────────────────────────────────── */
+    .timeline {
+      position: relative;
+      margin-top: 48px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 30px;
+      top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--teal), var(--navy));
+      border-radius: 4px;
+    }
+    .tl-item {
+      display: flex;
+      gap: 28px;
+      margin-bottom: 32px;
+      align-items: flex-start;
+      position: relative;
+    }
+    .tl-dot {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 0 5px var(--white);
+    }
+    .tl-content {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      flex: 1;
+      margin-top: 10px;
+    }
+    .tl-period {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+    .tl-content h4 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .tl-content p { font-size: 14px; margin: 0; }
+
+    /* ─── UNI PREP ──────────────────────────────────────────── */
+    .uni-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .uni-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .uni-check {
+      width: 32px; height: 32px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white);
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .uni-card h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .uni-card p { font-size: 13px; margin: 0; }
+
+    /* ─── FORMAT ────────────────────────────────────────────── */
+    .format-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .format-card {
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .format-card.offline { background: var(--navy); color: var(--white); }
+    .format-card.online { background: var(--teal-light); }
+    .format-card .fmt-icon { font-size: 36px; margin-bottom: 14px; display: block; }
+    .format-card h3 { font-size: 20px; margin-bottom: 12px; }
+    .format-card.offline h3 { color: var(--white); }
+    .format-card ul { list-style: none; }
+    .format-card ul li { padding: 5px 0; padding-left: 22px; position: relative; font-size: 14px; }
+    .format-card ul li::before { content: '✓'; position: absolute; left: 0; font-weight: 700; }
+    .format-card.offline ul li { color: rgba(255,255,255,0.85); }
+    .format-card.offline ul li::before { color: var(--teal); }
+    .format-card.online ul li { color: var(--text-mid); }
+    .format-card.online ul li::before { color: var(--teal); }
+
+    /* ─── COMPARISON TABLE ──────────────────────────────────── */
+    .compare-wrap { overflow-x: auto; margin-top: 44px; }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    thead th {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 16px 20px;
+      text-align: left;
+    }
+    thead th:first-child { border-radius: var(--radius) 0 0 0; }
+    thead th:last-child { border-radius: 0 var(--radius) 0 0; }
+    thead th.highlight { background: var(--teal); color: var(--navy); }
+    tbody tr:nth-child(even) { background: var(--gray-bg); }
+    tbody tr:nth-child(odd) { background: var(--white); }
+    tbody td {
+      padding: 14px 20px;
+      font-size: 14px;
+      color: var(--text-mid);
+      border-bottom: 1px solid var(--gray-light);
+    }
+    tbody td:first-child { font-weight: 600; color: var(--text); }
+    tbody td.highlight { color: var(--navy); font-weight: 600; }
+    .check-yes { color: #2ECC71; font-size: 16px; font-weight: 700; }
+    .check-no { color: #E74C3C; font-size: 16px; }
+    .check-part { color: #F39C12; font-size: 16px; }
+
+    /* ─── CTA ───────────────────────────────────────────────── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      padding: 80px 32px;
+      text-align: center;
+      color: var(--white);
+    }
+    .cta-section h2 { color: var(--white); margin-bottom: 16px; }
+    .cta-section p { color: rgba(255,255,255,0.70); max-width: 580px; margin: 0 auto 40px; font-size: 17px; }
+    .cta-box {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 16px;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      margin: 6px;
+      transition: opacity 0.2s;
+    }
+    .cta-box:hover { opacity: 0.88; }
+    .cta-box.outline {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.40);
+      color: var(--white);
+    }
+    .cta-contacts {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 44px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .cta-contact-item { color: rgba(255,255,255,0.70); font-size: 15px; }
+    .cta-contact-item strong { color: var(--white); display: block; margin-bottom: 4px; }
+
+    /* ─── FOOTER ────────────────────────────────────────────── */
+    .footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 24px 32px;
+      font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer a { color: var(--teal); text-decoration: none; }
+
+    /* ─── QUOTE BLOCK ───────────────────────────────────────── */
+    .quote-block {
+      border-left: 5px solid var(--teal);
+      padding: 20px 28px;
+      background: var(--teal-light);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 32px 0;
+      font-size: 17px;
+      font-style: italic;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    /* ─── HIGHLIGHT BOX ─────────────────────────────────────── */
+    .highlight-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      margin-top: 44px;
+      text-align: center;
+    }
+    .highlight-box h3 { color: var(--teal); font-size: 22px; margin-bottom: 14px; }
+    .highlight-box p { color: rgba(255,255,255,0.80); max-width: 640px; margin: 0 auto; }
+
+    /* ─── DIVIDER ───────────────────────────────────────────── */
+    .divider { border: none; border-top: 2px solid var(--gray-light); margin: 0; }
+
+    /* ─── TOPNAV ────────────────────────────────────────────── */
+    .topnav {
+      background: var(--navy);
+      padding: 12px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topnav-logo {
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .topnav-logo span { color: var(--teal); }
+    .topnav-links { display: flex; gap: 20px; align-items: center; }
+    .topnav-link {
+      color: rgba(255,255,255,0.65);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .topnav-link:hover { color: var(--white); }
+    .topnav-link.cta-nav {
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 7px 18px;
+      border-radius: 30px;
+    }
+    .topnav-link.cta-nav:hover { opacity: 0.88; }
+
+    /* ─── PHOTO BLOCKS ──────────────────────────────────────── */
+    .photo-block {
+      border-radius: 20px;
+      overflow: hidden;
+      line-height: 0;
+      box-shadow: var(--shadow);
+    }
+    .photo-block img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* ─── PHOTO STRIP ───────────────────────────────────────── */
+    .photo-strip {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 14px;
+      margin: 48px 0 0;
+    }
+    .photo-strip-item {
+      border-radius: 14px;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .photo-strip-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transition: transform 0.35s;
+    }
+    .photo-strip-item:hover img { transform: scale(1.04); }
+
+    @media (max-width: 700px) {
+      .two-col, .format-grid, .week-details { grid-template-columns: 1fr; }
+      .week-visual { grid-template-columns: 1fr; gap: 12px; }
+      .week-arrow { transform: rotate(90deg); }
+      .container { padding: 0 20px; }
+      .hero { padding: 60px 20px 70px; }
+      section { padding: 60px 0; }
+      .photo-strip { grid-template-columns: 1fr 1fr; }
+      .photo-strip-item:first-child { grid-column: 1 / -1; }
+      .topnav { padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="topnav">
+  <a class="topnav-logo" href="index.html">FUTURE SKILLS <span>ACADEMY</span></a>
+  <div class="topnav-links">
+    <a class="topnav-link" href="#structure">Структура</a>
+    <a class="topnav-link" href="#tracks">Треки</a>
+    <a class="topnav-link" href="#format">Формат</a>
+    <a class="topnav-link" href="projects/index.html">📂 Каталог проектів</a>
+    <a class="topnav-link cta-nav" href="#cta">Записатись</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-badge">Старт: Вересень 2026 · Місця обмежені</div>
+  <h1>FUTURE SKILLS<br><span>ACADEMY</span></h1>
+  <p class="hero-tagline">Англійська, яка відкриває майбутнє</p>
+  <p class="hero-sub">Програма для підлітків на базі Study Academy — англійська мова, AI-навички та профорієнтація в єдиній системі. Для тих, хто хоче підготувати дитину до майбутнього — тут, в Україні.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">9</span>
+      <span class="hero-stat-label">місяців<br>повний цикл</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">4</span>
+      <span class="hero-stat-label">заняття<br>на тиждень</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">4</span>
+      <span class="hero-stat-label">треки<br>розвитку</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">36+</span>
+      <span class="hero-stat-label">реальних<br>проектів</span>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<div class="container" style="padding-top:40px; padding-bottom:0;">
+  <div class="photo-strip">
+    <div class="photo-strip-item">
+      <img src="https://study.ua/wp-content/webp-express/webp-images/uploads/2025/06/sayt-8773173084.png.webp" alt="Study Academy students" loading="lazy">
+    </div>
+    <div class="photo-strip-item">
+      <img src="https://study.ua/wp-content/webp-express/webp-images/uploads/2026/03/say-t-8403652047.png.webp" alt="Study Academy learning" loading="lazy">
+    </div>
+    <div class="photo-strip-item">
+      <img src="https://study.ua/wp-content/webp-express/webp-images/uploads/2025/12/say-t-9395621941-1.png.webp" alt="Study Academy class" loading="lazy">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PROBLEM
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Чому це важливо зараз</span>
+    <h2>Світ змінився. Освіта — ще ні.</h2>
+    <p class="lead">Сьогоднішній підліток живе в абсолютно іншій реальності, ніж та, під яку проектувалась традиційна школа. Але більшість освітніх програм досі відповідають на питання вчорашнього дня.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <span class="icon">🤖</span>
+        <h3>AI змінює ринок праці</h3>
+        <p>Штучний інтелект вже сьогодні замінює рутинні функції у десятках професій. Перемагають ті, хто вміє мислити системно, генерувати ідеї та ефективно використовувати AI як інструмент — а не боїться його.</p>
+      </div>
+      <div class="problem-card">
+        <span class="icon">🎓</span>
+        <h3>Університети вимагають більше</h3>
+        <p>Сильні університети — і в Україні, і за кордоном — давно не задовольняються оцінками. Вони шукають портфоліо, проекти, дослідницький досвід і впевнену англійську. Більшість абітурієнтів до цього не готові.</p>
+      </div>
+      <div class="problem-card">
+        <span class="icon">🌐</span>
+        <h3>Мова — вже мінімальна вимога</h3>
+        <p>Знання англійської перестало бути конкурентною перевагою — воно стало базовою умовою. Але просто «знати мову» вже недостатньо. Важливо вміти нею мислити, аргументувати і презентувати свої ідеї.</p>
+      </div>
+    </div>
+    <div class="quote-block">
+      «У цьому світі вже недостатньо просто "вивчити англійську". Важливо розуміти, куди ти рухаєшся, вміти застосовувати знання і мислити в реальних категоріях.»
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════════════════════════
+     SOLUTION OVERVIEW
+══════════════════════════════════════════════════════════════ -->
+<section class="alt">
+  <div class="container">
+    <span class="section-tag">Наша відповідь</span>
+    <h2>Future Skills Academy — не курс англійської. Це підготовка до AI-майбутнього.</h2>
+    <p class="lead">Ми створили програму на базі Study Academy, яка поєднує чотири компоненти, що зазвичай існують окремо: англійська мова, AI-навички, розвиток мислення і профорієнтація. Разом вони формують не просто знання — а реальну здатність діяти.</p>
+    <div class="two-col">
+      <div>
+        <p>Більшість освітніх програм відповідають на питання <strong>«як навчити»</strong>. Future Skills Academy відповідає на питання <strong>«як підготувати дитину до світу, де AI вже є частиною кожної професії»</strong>.</p>
+        <p>Це різниця між вивченням мови і використанням мови. Між теорією і практикою. Між шкільним навчанням і реальним розвитком навичок, які матимуть цінність через 5–10 років.</p>
+        <p>Протягом 9 місяців дитина вивчає англійську, працює з AI-інструментами на платформі Talented, виконує реальні проекти і виходить із програми з конкретним портфоліо та розумінням свого напрямку.</p>
+      </div>
+      <div class="photo-block">
+        <img src="https://study.ua/wp-content/webp-express/webp-images/uploads/2025/11/sayt-9301468316.png.webp" alt="Future Skills Academy — заняття з викладачем" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     STRUCTURE
+══════════════════════════════════════════════════════════════ -->
+<section id="structure">
+  <div class="container">
+    <span class="section-tag">Структура тижня</span>
+    <h2>Чотири заняття на тиждень — одна потужна система</h2>
+    <p class="lead">Три заняття з викладачем і одне самостійне на платформі Talented. Кожне з них має свою чітку роль у загальному циклі розвитку — і разом вони працюють як єдиний механізм.</p>
+    <div class="week-visual">
+      <div class="week-block main">
+        <div class="day-label">Заняття 1 · 75 хв</div>
+        <span class="session-icon">📘</span>
+        <h3>Урок англійської</h3>
+        <p>Граматика, лексика, структура мови, розмовна практика. Теми пов'язані з реальним світом і обраним треком учня.</p>
+      </div>
+      <div class="week-arrow">→</div>
+      <div class="week-block main">
+        <div class="day-label">Заняття 2 · 75 хв</div>
+        <span class="session-icon">💬</span>
+        <h3>Урок + підготовка</h3>
+        <p>Розвиток мови через обговорення та дискусію. Учень отримує проектне завдання тижня і знайомиться з його структурою.</p>
+      </div>
+      <div class="week-arrow">→</div>
+      <div class="week-block project">
+        <div class="day-label">Заняття 3 · 60 хв</div>
+        <span class="session-icon">🎯</span>
+        <h3>Проектний урок</h3>
+        <p>Учень презентує результат роботи, пояснює рішення, відповідає на запитання і отримує детальний зворотний зв'язок.</p>
+      </div>
+      <div class="week-arrow">→</div>
+      <div class="week-block platform">
+        <div class="day-label">Заняття 4 · самостійно</div>
+        <span class="session-icon">🤖</span>
+        <h3>Урок на Talented</h3>
+        <p>Самостійна робота на AI-платформі: персоналізовані вправи з мови та розвиток AI-навичок у власному темпі.</p>
+      </div>
+    </div>
+    <div class="week-details">
+      <div class="detail-box">
+        <h4>📘 Уроки з викладачем (заняття 1–3)</h4>
+        <ul>
+          <li>Систематична робота з граматикою та лексикою</li>
+          <li>Читання та аудіювання з реальних джерел</li>
+          <li>Розмовна практика, дискусії, аргументація</li>
+          <li>Теми пов'язані з обраним треком учня</li>
+          <li>Щотижневий проект: від постановки задачі до презентації результату</li>
+        </ul>
+      </div>
+      <div class="detail-box">
+        <h4>🤖 Урок на платформі Talented (заняття 4)</h4>
+        <ul>
+          <li>Адаптивні вправи з мови — система підбирає рівень автоматично</li>
+          <li>Розвиток AI-навичок: як думати, ставити задачі, перевіряти результати</li>
+          <li>Індивідуальне відпрацювання слабких місць</li>
+          <li>Миттєвий фідбек без очікування наступного уроку</li>
+          <li>Формує навичку публічного виступу англійською</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PROFORIENTATION
+══════════════════════════════════════════════════════════════ -->
+<section class="alt">
+  <div class="container">
+    <span class="section-tag">Початок програми</span>
+    <h2>Спочатку — розуміємо дитину. Потім — будуємо програму.</h2>
+    <p class="lead">Кожен учень починає не з підручника, а з профорієнтаційного блоку. Ми не пропонуємо стандартний контент для всіх — ми спочатку з'ясовуємо, хто ця дитина і куди вона рухається.</p>
+    <div class="profori-steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>Діагностика рівня англійської</h4>
+        <p>Оцінка поточного рівня мови за всіма компетенціями: читання, письмо, граматика, говоріння</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>Тест мислення і схильностей</h4>
+        <p>Визначення типу мислення, природних схильностей і сильних сторін дитини</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>Інтерв'ю з методистом</h4>
+        <p>Жива бесіда з дитиною і батьками: інтереси, мрії, побоювання, мотивація</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h4>Вибір треку розвитку</h4>
+        <p>На основі всіх даних обирається один з чотирьох напрямків, який визначає контент програми</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     TRACKS
+══════════════════════════════════════════════════════════════ -->
+<section id="tracks">
+  <div class="container">
+    <span class="section-tag">Чотири треки розвитку</span>
+    <h2>Один і той самий рівень мови — але зовсім різний контент</h2>
+    <p class="lead">Після профорієнтації кожен учень отримує персональний контент, пов'язаний з його напрямком. Всі проекти, теми та приклади відповідають обраному треку.</p>
+    <div class="tracks-grid">
+      <div class="track-card biz">
+        <span class="track-icon">💼</span>
+        <div class="track-name">Бізнес</div>
+        <div class="track-eng">Business Track</div>
+        <p>Для тих, хто цікавиться підприємництвом, хоче розуміти, як влаштований бізнес, і думає про власні ідеї та заробіток.</p>
+        <ul class="track-skills">
+          <li>Генерація та оцінка бізнес-ідей</li>
+          <li>Базова фінансова грамотність</li>
+          <li>Маркетинг і розуміння аудиторії</li>
+          <li>Переговори та переконання</li>
+          <li>Аналіз ринку і конкурентів</li>
+        </ul>
+      </div>
+      <div class="track-card tech">
+        <span class="track-icon">⚡</span>
+        <div class="track-name">Технології</div>
+        <div class="track-eng">Tech Track</div>
+        <p>Для тих, хто захоплюється логікою, технологіями і хоче розуміти, як влаштований цифровий світ — від алгоритмів до продуктів.</p>
+        <ul class="track-skills">
+          <li>Логічне та системне мислення</li>
+          <li>Розуміння алгоритмів і AI</li>
+          <li>Продуктове мислення</li>
+          <li>Аналіз і вирішення задач</li>
+          <li>Технічне пояснення складних речей</li>
+        </ul>
+      </div>
+      <div class="track-card cre">
+        <span class="track-icon">🎨</span>
+        <div class="track-name">Творчість</div>
+        <div class="track-eng">Creative Track</div>
+        <p>Для тих, хто тягнеться до контенту, дизайну, комунікації та самовираження. Для майбутніх блогерів, дизайнерів і маркетологів.</p>
+        <ul class="track-skills">
+          <li>Сторітелінг і наратив</li>
+          <li>Створення контенту і стратегія</li>
+          <li>Візуальне мислення</li>
+          <li>Розуміння аудиторії</li>
+          <li>Розвиток креативного мислення</li>
+        </ul>
+      </div>
+      <div class="track-card sci">
+        <span class="track-icon">🔬</span>
+        <div class="track-name">Наука</div>
+        <div class="track-eng">Science Track</div>
+        <p>Для тих, кому подобається аналізувати, досліджувати і розуміти складні процеси. Для майбутніх вчених, аналітиків і дослідників.</p>
+        <ul class="track-skills">
+          <li>Аналітичне мислення</li>
+          <li>Побудова гіпотез і їх перевірка</li>
+          <li>Дослідницькі навички</li>
+          <li>Інтерпретація даних</li>
+          <li>Наукова комунікація</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PERSONALIZATION
+══════════════════════════════════════════════════════════════ -->
+<section class="alt">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <span class="section-tag">Персоналізація</span>
+        <h2>Один трек — але у кожного своя траєкторія</h2>
+        <p>Після вибору напрямку для кожного учня формується індивідуальна освітня траєкторія. Ми враховуємо вік, поточний рівень англійської, темп засвоєння матеріалу та сильні сторони дитини.</p>
+        <p>Один і той самий трек може виглядати абсолютно по-різному для різних учнів. Хтось отримує глибші і складніші задачі, ближчі до реальних кейсів. Хтось рухається поступовіше, з більшою кількістю кроків і підтримки.</p>
+        <p>Завдяки цьому дитина ніколи не «випадає» з процесу — вона завжди знаходиться в зоні продуктивного зусилля: достатньо складно, щоб розвиватися, але не настільки, щоб втрачати мотивацію.</p>
+        <p>AI-тьютор постійно відстежує прогрес і адаптує завдання. Викладач отримує тижневу аналітику по кожному учню. Батьки — регулярні звіти про прогрес.</p>
+      </div>
+      <div class="photo-block">
+        <img src="https://study.ua/wp-content/uploads/2026/02/9525934936.webp" alt="Індивідуальний підхід до кожного учня" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ENGLISH
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Англійська в програмі</span>
+    <h2>Англійська — не окремий предмет. Це робочий інструмент.</h2>
+    <p class="lead">У Future Skills Academy мова інтегрована у всі процеси. Учень не просто вивчає граматику — він використовує мову, щоб думати, аргументувати і пред'являти результати своєї роботи.</p>
+    <div class="two-col rev">
+      <div>
+        <p>На уроках з викладачем дитина отримує системну базу: граматику, лексику, структуру речень. Але це лише фундамент.</p>
+        <p>Справжній стрибок відбувається тоді, коли мова починає використовуватися в реальних задачах. Усі проекти виконуються англійською. Презентації — англійською. Аргументація та дискусія на уроці — теж англійською.</p>
+        <p>У результаті за 9 місяців відбувається те, що звичайний курс мови не може дати за кілька років: <strong>мова перестає бути «шкільним предметом» і стає природним засобом комунікації та мислення.</strong></p>
+      </div>
+      <div class="photo-block">
+        <img src="https://study.ua/wp-content/uploads/2025/12/9348900912.webp" alt="Англійська як робочий інструмент" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     AI
+══════════════════════════════════════════════════════════════ -->
+<section class="alt">
+  <div class="container">
+    <span class="section-tag">Роль штучного інтелекту</span>
+    <h2>AI + ментор — модель, яка працює.</h2>
+    <p class="lead">У Future Skills Academy штучний інтелект і живий викладач виконують різні, але взаємодоповнюючі ролі. Ця гібридна модель «AI + ментор» — наша ключова відмінність від традиційних курсів і від чисто AI-рішень.</p>
+    <div class="ai-features">
+      <div class="ai-feature">
+        <span class="icon">👤</span>
+        <h4>Викладач — ментор і мотиватор</h4>
+        <p>Три заняття на тиждень з живим викладачем: практика мови, глибоке обговорення, презентація проектів і персональний зворотний зв'язок.</p>
+      </div>
+      <div class="ai-feature">
+        <span class="icon">🤖</span>
+        <h4>Платформа Talented — персоналізація</h4>
+        <p>Одне заняття на тиждень: AI-платформа Talented адаптує завдання під рівень учня, розвиває AI-навички і відпрацьовує слабкі місця.</p>
+      </div>
+      <div class="ai-feature">
+        <span class="icon">⚡</span>
+        <h4>Миттєвий фідбек 24/7</h4>
+        <p>Учень отримує зворотний зв'язок одразу після виконання завдання — без очікування наступного уроку.</p>
+      </div>
+      <div class="ai-feature">
+        <span class="icon">📊</span>
+        <h4>Аналітика для батьків і викладача</h4>
+        <p>Система відстежує прогрес і формує звіти. Викладач бачить динаміку кожного учня. Батьки — в курсі результатів.</p>
+      </div>
+    </div>
+    <div class="highlight-box">
+      <h3>Чому саме гібридна модель?</h3>
+      <p>Чисто AI-рішення не замінюють людський зв'язок і мотивацію. Традиційні курси не масштабують персоналізацію. Future Skills Academy поєднує живого ментора і потужність AI-платформи Talented — щоб кожна дитина отримувала максимум від обох.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PROJECTS
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Проектне навчання</span>
+    <h2>Чому проекти — це серце програми</h2>
+    <p class="lead">Традиційна освіта будується навколо теорії. Future Skills Academy — навколо практики. Щотижня учень виконує проект, який має конкретну ідею, структуру та результат.</p>
+    <div class="two-col">
+      <div>
+        <p>Проекти — це не «домашнє завдання» у звичному сенсі. Це повноцінна робота: з дослідженням, аналізом, структурою і публічною презентацією.</p>
+        <p>Через проекти формується те, що неможливо дати звичайним уроком: впевненість у собі, самостійність мислення, здатність доносити свої ідеї і досвід вирішення реальних задач.</p>
+        <p><strong>Приклади проектів:</strong> розробка ідеї стартапу для підлітків, аналіз алгоритму TikTok, створення концепції YouTube-каналу, дослідження принципів роботи AI на прикладі ChatGPT, побудова фінансової моделі малого бізнесу, розробка інформаційного постера про Tesla Optimus.</p>
+        <p>За 9 місяців дитина накопичує <strong>реальне портфоліо</strong> з 36+ проектів, яке стає конкретним підтвердженням її навичок при вступі до університету.</p>
+      </div>
+      <div class="photo-block">
+        <img src="https://study.ua/wp-content/webp-express/webp-images/uploads/2026/03/say-t-8424333496.png.webp" alt="Проектне навчання — реальні задачі" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     RESULTS
+══════════════════════════════════════════════════════════════ -->
+<section class="alt">
+  <div class="container">
+    <span class="section-tag">Результати програми</span>
+    <h2>Що відбувається з дитиною за 9 місяців</h2>
+    <p class="lead">Програма розрахована на повний навчальний цикл. За цей час відбуваються зміни, які важко помітити тиждень за тижнем, але добре видно у підсумку.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot">🌱</div>
+        <div class="tl-content">
+          <div class="tl-period">Місяці 1–2 · Старт і діагностика</div>
+          <h4>Профорієнтація і перші кроки</h4>
+          <p>Дитина проходить діагностику, обирає трек, звикає до формату. Перші проекти — невеликі і підтримуючі. Формується розуміння власних сильних сторін.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">📈</div>
+        <div class="tl-content">
+          <div class="tl-period">Місяці 3–5 · Активний розвиток</div>
+          <h4>Мова набирає впевненості, проекти ускладнюються</h4>
+          <p>Учень починає впевненіше говорити і писати англійською. Проекти стають глибшими, вимагають аналізу і самостійних рішень. Викладач поступово зменшує опіку.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">🔥</div>
+        <div class="tl-content">
+          <div class="tl-period">Місяці 6–8 · Самостійність і глибина</div>
+          <h4>Реальні кейси і власна аргументація</h4>
+          <p>Учень виконує складні мультикомпонентні проекти, самостійно структурує роботу, захищає свої рішення. Рівень мови помітно зростає. Формується портфоліо.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">🏆</div>
+        <div class="tl-content">
+          <div class="tl-period">Місяць 9 · Фінал і підсумки</div>
+          <h4>Портфоліо, презентація результатів і план на майбутнє</h4>
+          <p>Фінальна презентація всіх ключових проектів. Обговорення вступних можливостей. Дитина виходить із програми зі сформованим розумінням свого напрямку і конкретним портфоліо в руках.</p>
+        </div>
+      </div>
+    </div>
+    <div class="problem-grid" style="margin-top:40px;">
+      <div class="problem-card">
+        <span class="icon">🗣️</span>
+        <h3>Впевнена англійська</h3>
+        <p>Дитина вільно говорить, пише і аргументує англійською. Мова стає природнім інструментом, а не джерелом стресу.</p>
+      </div>
+      <div class="problem-card">
+        <span class="icon">🧠</span>
+        <h3>Розвинуте мислення</h3>
+        <p>Учень вміє аналізувати ситуації, будувати аргументацію і приймати обґрунтовані рішення — у будь-якій сфері.</p>
+      </div>
+      <div class="problem-card">
+        <span class="icon">🗂️</span>
+        <h3>Реальне портфоліо</h3>
+        <p>36+ реальних проектів, які демонструють навички, інтереси і рівень роботи. Конкретна перевага при вступі.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     UNIVERSITY
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Підготовка до університету</span>
+    <h2>Програма одразу включає елемент підготовки до вступу</h2>
+    <p class="lead">Future Skills Academy не відокремлює навчання від кар'єрної перспективи. З першого місяця ми враховуємо, куди рухається дитина, і допомагаємо будувати шлях до конкретної цілі.</p>
+    <div class="uni-grid">
+      <div class="uni-card">
+        <div class="uni-check">✓</div>
+        <div>
+          <h4>Підбір університетів</h4>
+          <p>Визначаємо підходящі університети в Україні та за кордоном відповідно до треку, рівня і цілей учня</p>
+        </div>
+      </div>
+      <div class="uni-card">
+        <div class="uni-check">✓</div>
+        <div>
+          <h4>Розуміння вимог</h4>
+          <p>Допомагаємо зрозуміти вимоги до вступу: від мовних сертифікатів до портфоліо і мотиваційних листів</p>
+        </div>
+      </div>
+      <div class="uni-card">
+        <div class="uni-check">✓</div>
+        <div>
+          <h4>Вибір напрямку навчання</h4>
+          <p>Конкретизуємо спеціальності та напрямки, які відповідають природним схильностям і інтересам дитини</p>
+        </div>
+      </div>
+      <div class="uni-card">
+        <div class="uni-check">✓</div>
+        <div>
+          <h4>Портфоліо для вступу</h4>
+          <p>Проекти програми формують реальну доказову базу для заяви в університет або при конкурсному відборі</p>
+        </div>
+      </div>
+      <div class="uni-card">
+        <div class="uni-check">✓</div>
+        <div>
+          <h4>Підготовка до подачі</h4>
+          <p>Консультуємо щодо термінів, документів і процесу подачі заявки — особливо для закордонних університетів</p>
+        </div>
+      </div>
+      <div class="uni-card">
+        <div class="uni-check">✓</div>
+        <div>
+          <h4>Мовні сертифікати</h4>
+          <p>Програма готує до рівня, необхідного для IELTS/TOEFL, з рекомендаціями щодо термінів складання</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO STRIP 2 -->
+<div class="container" style="padding-top:56px; padding-bottom:0;">
+  <div class="photo-strip">
+    <div class="photo-strip-item">
+      <img src="https://study.ua/wp-content/uploads/2026/03/9705266063.webp" alt="Study Academy офіс" loading="lazy">
+    </div>
+    <div class="photo-strip-item">
+      <img src="https://study.ua/wp-content/uploads/2026/02/9532064656.webp" alt="Study Academy навчання" loading="lazy">
+    </div>
+    <div class="photo-strip-item">
+      <img src="https://study.ua/wp-content/webp-express/webp-images/uploads/2026/04/9222823269-2-1.png.webp" alt="Study Academy студенти" loading="lazy">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     FORMAT
+══════════════════════════════════════════════════════════════ -->
+<section id="format" class="alt" style="margin-top:40px;">
+  <div class="container">
+    <span class="section-tag">Формат і зручність</span>
+    <h2>Офлайн або онлайн — результат однаковий</h2>
+    <p class="lead">Ми розуміємо, що у кожної сім'ї свій графік і свої обставини. Тому програма доступна в обох форматах без жодних компромісів у якості.</p>
+    <div class="format-grid">
+      <div class="format-card offline">
+        <span class="fmt-icon">🏫</span>
+        <h3>Офлайн у Study Academy</h3>
+        <ul>
+          <li>Заняття в комфортному навчальному просторі</li>
+          <li>Жива взаємодія з викладачем та однолітками</li>
+          <li>Структурований розклад і дисципліна</li>
+          <li>Атмосфера навчальної спільноти</li>
+          <li>Додаткова підтримка між заняттями</li>
+        </ul>
+      </div>
+      <div class="format-card online">
+        <span class="fmt-icon">💻</span>
+        <h3>Онлайн із будь-якої точки</h3>
+        <ul>
+          <li>Повноцінні уроки через відеозв'язок</li>
+          <li>Та сама структура, матеріали і AI-інструменти</li>
+          <li>Гнучкий час занять без витрат на дорогу</li>
+          <li>Доступ до платформи та проектів 24/7</li>
+          <li>Записи занять для повторного перегляду</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     COMPARISON
+══════════════════════════════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Чим ми відрізняємось</span>
+    <h2>Порівняйте підходи самі</h2>
+    <p class="lead">Ми не говоримо, що решта погана. Ми говоримо, що Future Skills Academy вирішує задачі, які інші формати вирішити не можуть.</p>
+    <div class="compare-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Критерій</th>
+            <th class="highlight">Future Skills Academy</th>
+            <th>Звичайні курси англійської</th>
+            <th>Репетитор</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Мова в реальному контексті</td>
+            <td class="highlight"><span class="check-yes">✓</span> Завжди — через проекти</td>
+            <td><span class="check-part">◐</span> Частково</td>
+            <td><span class="check-no">✗</span> Рідко</td>
+          </tr>
+          <tr>
+            <td>Профорієнтація</td>
+            <td class="highlight"><span class="check-yes">✓</span> Вбудована в програму</td>
+            <td><span class="check-no">✗</span> Відсутня</td>
+            <td><span class="check-no">✗</span> Відсутня</td>
+          </tr>
+          <tr>
+            <td>Розвиток мислення</td>
+            <td class="highlight"><span class="check-yes">✓</span> Центральний фокус</td>
+            <td><span class="check-no">✗</span> Не передбачено</td>
+            <td><span class="check-part">◐</span> Залежить від репетитора</td>
+          </tr>
+          <tr>
+            <td>AI-персоналізація</td>
+            <td class="highlight"><span class="check-yes">✓</span> Кожне заняття</td>
+            <td><span class="check-no">✗</span> Стандартна програма</td>
+            <td><span class="check-no">✗</span> Немає</td>
+          </tr>
+          <tr>
+            <td>Портфоліо для вступу</td>
+            <td class="highlight"><span class="check-yes">✓</span> 36+ реальних проектів</td>
+            <td><span class="check-no">✗</span> Немає</td>
+            <td><span class="check-no">✗</span> Немає</td>
+          </tr>
+          <tr>
+            <td>Підготовка до університету</td>
+            <td class="highlight"><span class="check-yes">✓</span> Інтегрована</td>
+            <td><span class="check-no">✗</span> Відсутня</td>
+            <td><span class="check-part">◐</span> Можливо</td>
+          </tr>
+          <tr>
+            <td>Навичка публічних презентацій</td>
+            <td class="highlight"><span class="check-yes">✓</span> Щотижня</td>
+            <td><span class="check-no">✗</span> Не передбачено</td>
+            <td><span class="check-no">✗</span> Рідко</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CTA
+══════════════════════════════════════════════════════════════ -->
+<div id="cta" class="cta-section">
+  <h2>Готові дізнатися більше?</h2>
+  <p>Запишіться на безкоштовну консультацію — ми розповімо про програму детально, відповімо на всі питання і допоможемо зрозуміти, чи підходить вона саме вашій дитині.</p>
+  <a href="#" class="cta-box">Записатися на консультацію</a>
+  <a href="projects/index.html" class="cta-box outline">📂 Каталог проектів →</a>
+  <div class="cta-contacts">
+    <div class="cta-contact-item">
+      <strong>📞 Телефон</strong>
+      +38 0__ ___ ____
+    </div>
+    <div class="cta-contact-item">
+      <strong>✉️ Email</strong>
+      info@futureskillsacademy.ua
+    </div>
+    <div class="cta-contact-item">
+      <strong>📍 Адреса</strong>
+      Study Academy, м. ___
+    </div>
+    <div class="cta-contact-item">
+      <strong>🌐 Сайт</strong>
+      futureskillsacademy.ua
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  © 2025 Future Skills Academy · Усі права захищені · <a href="#">Політика конфіденційності</a>
+</div>
+
+</body>
+</html>
